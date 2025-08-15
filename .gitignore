@@ -1,0 +1,15 @@
+# Directories
+target/
+out/
+.vscode/
+
+# env
+.env
+
+# Build
+out.zip
+out-x86.zip
+out-arm.zip
+response.json
+response-x86.json
+response-arm.json
