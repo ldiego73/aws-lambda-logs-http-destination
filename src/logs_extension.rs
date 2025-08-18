@@ -1,4 +1,3 @@
-// logs_extension.rs
 use crate::config::{Config, LambdaMetadata};
 use crate::http_client::HttpClient;
 use crate::log_transformer::LogTransformer;

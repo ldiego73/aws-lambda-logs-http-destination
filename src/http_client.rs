@@ -1,4 +1,3 @@
-// http_client.rs
 use crate::config::{AuthType, Config};
 use crate::log_transformer::LogEntry;
 use base64::prelude::*;

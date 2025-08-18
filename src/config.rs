@@ -67,14 +67,14 @@ impl LambdaMetadata {
 impl Config {
     /// Load configuration from environment variables
     pub fn from_env() -> Result<Self, ConfigError> {
-        let http_endpoint =
-            env::var("HTTP_ENDPOINT").map_err(|_| ConfigError::MissingEnvVar("http_endpoint"))?;
+        let http_endpoint = env::var("LAMBDA_LOG_HTTP_ENDPOINT")
+            .map_err(|_| ConfigError::MissingEnvVar("lambda_log_http_endpoint"))?;
 
-        let http_timeout_seconds = env::var("HTTP_TIMEOUT_SECONDS")
+        let http_timeout_seconds = env::var("LAMBDA_LOG_TIMEOUT_SECONDS")
             .map(|s| s.parse().unwrap_or(DEFAULT_TIMEOUT))
             .unwrap_or(DEFAULT_TIMEOUT);
 
-        let auth_type = env::var("HTTP_AUTH_TYPE")
+        let auth_type = env::var("LAMBDA_LOG_AUTH_TYPE")
             .unwrap_or_else(|_| "none".to_string())
             .to_lowercase();
 
@@ -85,11 +85,11 @@ impl Config {
             _ => AuthType::None,
         };
 
-        let auth_username = env::var("HTTP_AUTH_USERNAME").ok();
-        let auth_credentials = env::var("HTTP_AUTH_CREDENTIALS").ok();
-        let auth_header_name = env::var("HTTP_AUTH_HEADER_NAME").ok();
+        let auth_username = env::var("LAMBDA_LOG_AUTH_USERNAME").ok();
+        let auth_credentials = env::var("LAMBDA_LOG_AUTH_CREDENTIALS").ok();
+        let auth_header_name = env::var("LAMBDA_LOG_AUTH_HEADER_NAME").ok();
 
-        let test_mode = env::var("HTTP_TEST_MODE")
+        let test_mode = env::var("LAMBDA_LOG_TEST_MODE")
             .map(|s| s.parse().unwrap_or(DEFAULT_TEST_MODE))
             .unwrap_or(DEFAULT_TEST_MODE);
 
