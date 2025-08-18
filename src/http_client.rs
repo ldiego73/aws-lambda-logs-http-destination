@@ -25,6 +25,7 @@ pub struct HttpClient {
     auth_username: Option<String>,
     auth_credentials: Option<String>,
     auth_header_name: Option<String>,
+    service_name: String,
     test_mode: bool,
 }
 
@@ -42,6 +43,7 @@ impl HttpClient {
             auth_username: config.auth_username.clone(),
             auth_credentials: config.auth_credentials.clone(),
             auth_header_name: config.auth_header_name.clone(),
+            service_name: config.service_name.clone(),
             test_mode: config.test_mode,
         })
     }
@@ -78,6 +80,7 @@ impl HttpClient {
             let payload = json!({
                 "logs": logs,
                 "source": "aws-lambda-extension",
+                "service_name": self.service_name,
                 "timestamp": chrono::Utc::now()
             });
 
@@ -99,6 +102,7 @@ impl HttpClient {
         let payload = json!({
             "logs": logs,
             "source": "aws-lambda-extension",
+            "service_name": self.service_name,
             "timestamp": chrono::Utc::now()
         });
 

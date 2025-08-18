@@ -22,6 +22,7 @@ pub struct Config {
     pub auth_username: Option<String>,
     pub auth_credentials: Option<String>,
     pub auth_header_name: Option<String>,
+    pub service_name: String,
     pub test_mode: bool,
 }
 
@@ -85,6 +86,9 @@ impl Config {
             _ => AuthType::None,
         };
 
+        let service_name = env::var("LAMBDA_LOG_SERVICE_NAME")
+            .map_err(|_| ConfigError::MissingEnvVar("lambda_log_service_name"))?;
+
         let auth_username = env::var("LAMBDA_LOG_AUTH_USERNAME").ok();
         let auth_credentials = env::var("LAMBDA_LOG_AUTH_CREDENTIALS").ok();
         let auth_header_name = env::var("LAMBDA_LOG_AUTH_HEADER_NAME").ok();
@@ -100,6 +104,7 @@ impl Config {
             auth_username,
             auth_credentials,
             auth_header_name,
+            service_name,
             test_mode,
         })
     }
