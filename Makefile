@@ -16,8 +16,8 @@ define package_template
 	@echo "Building Lambda layer for $(2)..."
 	@cargo lambda build --extension --release --target $(1)
 	@rm -rf ./out
-	@cp -R target/lambda/extensions ./out
-	@chmod +x ./out/aws-lambda-logs-http-destination
+	@cp -R target/lambda/ ./out/
+	@chmod +x ./out/extensions/aws-lambda-logs-http-destination
 	@cd out && zip -r ../$(3) *
 	@echo "Build completed"
 endef
